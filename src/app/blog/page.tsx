@@ -1,12 +1,12 @@
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import BlogList from "./BlogList";
 
 export const revalidate = 60;
 
 export default async function BlogPage() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
-  const { data: posts } = await supabase
+  const { data: posts, error } = await supabase
     .from("posts")
     .select(`
       id, title, slug, summary, published, view_count, created_at,
@@ -15,6 +15,8 @@ export default async function BlogPage() {
     `)
     .eq("published", true)
     .order("created_at", { ascending: false });
+
+  if (error) throw new Error("Failed to load public posts");
 
   return <BlogList initialPosts={posts ?? []} />;
 }

@@ -1,7 +1,14 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+const PUBLIC_PAGES = new Set(["/", "/blog", "/timeline", "/projects"]);
+
 export async function proxy(request: NextRequest) {
+  // Anonymous published content must not carry refreshed auth cookies.
+  if (PUBLIC_PAGES.has(request.nextUrl.pathname)) {
+    return NextResponse.next();
+  }
+
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -20,6 +27,7 @@ export async function proxy(request: NextRequest) {
           cookiesToSet.forEach(({ name, value, options }) =>
             supabaseResponse.cookies.set(name, value, options)
           );
+          supabaseResponse.headers.set("Cache-Control", "private, no-store");
         },
       },
     }

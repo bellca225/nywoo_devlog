@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "nywoo.dev — 개발 성장 포트폴리오",
-  description: "프론트엔드 개발자 nywoo의 공부 기록, 커리어 타임라인, 채용 트렌드 분석",
+  title: "nywoo.dev — Portfolio & Engineering Notes",
+  description: "프론트엔드 개발자 nywoo의 프로젝트, 기술 기록, 경력",
 };
 
 export default function RootLayout({
@@ -39,7 +39,7 @@ export default function RootLayout({
               <Header />
               <main className="flex-1">{children}</main>
               <footer className="border-t border-black/10 dark:border-white/10 py-8 text-center text-sm text-zinc-400">
-                © 2026 nywoo.dev — built with Next.js & Claude
+                © 2026 nywoo.dev
               </footer>
             </AuthProvider>
           </QueryProvider>
